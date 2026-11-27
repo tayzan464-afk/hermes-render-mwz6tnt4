@@ -12,7 +12,7 @@
 # Inside the container the gateway runs in the foreground and the
 # dashboard runs as a background side-process (HERMES_DASHBOARD=1).
 # Render's public URL serves the dashboard on port 10000; persistent
-# state lives on a 5 GB disk mounted at /opt/data (HERMES_HOME default).
+# state lives on a disk mounted at /opt/data (HERMES_HOME default).
 #
 # To upgrade Hermes: bump HERMES_IMAGE in the Dockerfile and redeploy.
 # To upgrade Render skills: bump RENDER_SKILLS_REF and redeploy.
@@ -22,7 +22,7 @@ services:
     name: hermes
     runtime: docker
     region: oregon
-    plan: standard
+    plan: 12c-96g
     dockerfilePath: ./Dockerfile
     autoDeployTrigger: off
     healthCheckPath: /api/status
@@ -30,7 +30,7 @@ services:
     disk:
       name: hermes-data
       mountPath: /opt/data
-      sizeGB: 5
+      sizeGB: 1000
 
     envVars:
       - key: HERMES_DASHBOARD
