@@ -38,6 +38,15 @@ else
   echo "[render-tools] warning: ${PATCHER} not found or not executable; skipping" >&2
 fi
 
+# Render injects PORT and routes traffic only to that port. The upstream
+# dashboard binds HERMES_DASHBOARD_PORT, which defaults to 10000 here, so
+# without this the web service never opens the port Render scans for.
+# Respect an explicit HERMES_DASHBOARD_PORT, otherwise follow PORT, then 10000.
+if [ -z "${HERMES_DASHBOARD_PORT:-}" ] && [ -n "${PORT:-}" ]; then
+  export HERMES_DASHBOARD_PORT="${PORT}"
+  echo "[render-tools] HERMES_DASHBOARD_PORT=${HERMES_DASHBOARD_PORT} (from PORT)"
+fi
+
 # Hand off to the upstream real entrypoint. With tini as PID 1, this runs
 # the stage2 bootstrap and then executes the requested command.
 exec /opt/hermes/docker/entrypoint.sh "$@"
