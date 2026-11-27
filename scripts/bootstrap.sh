@@ -38,6 +38,6 @@ else
   echo "[render-tools] warning: ${PATCHER} not found or not executable; skipping" >&2
 fi
 
-# Hand off to the upstream entrypoint. The upstream script handles
+# Hand off to the upstream real entrypoint. /init handles bootstrap,
 # privilege drop, dashboard backgrounding, and the actual gateway exec.
-exec /opt/hermes/docker/entrypoint.sh "$@"
+exec /init "$@"
