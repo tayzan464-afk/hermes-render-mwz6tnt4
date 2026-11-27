@@ -37,8 +37,8 @@ services:
         value: "1"
       - key: HERMES_DASHBOARD_HOST
         value: "0.0.0.0"
-      - key: HERMES_DASHBOARD_PORT
-        value: "10000"
+      # Port is derived from Render's injected $PORT in scripts/bootstrap.sh.
+      # Do not hardcode it: Render routes traffic only to $PORT.
       - key: HERMES_DASHBOARD_TUI
         value: "1"
       - key: HERMES_GATEWAY_TOKEN
