@@ -38,6 +38,6 @@ else
   echo "[render-tools] warning: ${PATCHER} not found or not executable; skipping" >&2
 fi
 
-# Hand off to the upstream real entrypoint. /init handles bootstrap,
-# privilege drop, dashboard backgrounding, and the actual gateway exec.
-exec /init "$@"
+# Hand off to the upstream real entrypoint dispatcher. With tini as PID 1,
+# this runs the stage2 bootstrap and then executes the requested command.
+exec /opt/hermes/docker/entrypoint-dispatch.sh "$@"
